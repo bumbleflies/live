@@ -30,6 +30,12 @@ the single source of truth. Repo-wide commands and policies live in the
   Digital Video Effects picker, but each person still enables "Blurred background"
   themselves after joining (gear/video settings). Do not use the experimental "Blurred
   background 2" (effect 13) — most browsers do not support it.
+- **The OBS profile uses real OBS keys.** `streamEncoder.json` must use `bitrate`,
+  `keyint_sec`, `preset`, `x264opts`; OBS ignores unknown keys (e.g. the old
+  `bitrate_kbps` / `keyframe_interval_sec`) and silently falls back to `keyint: 250`,
+  which triggers YouTube's "keyframe frequency > 4 s" warning. Keep `keyint_sec=2` and
+  `x264opts=scenecut=0` (YouTube's own recommendation). `basic.ini` video keys are
+  `BaseCX`/`BaseCY`/`OutputCX`/`OutputCY`, not `BaseWidth`/`OutputWidth`.
 - **Overlays render offline.** Keep them local-file Browser Sources with no external
   fonts, and keep the `bumble:live` show title on the Starting, Break and Ending screens.
 - **Show-day process lives here**, not in chat: `runbook.md` (12 steps and emergency
