@@ -438,9 +438,10 @@ function GuestView({ share }: { share: { room: string; password: string; person?
             Your window
             {joinName ? ` · ${joinName === 'Screen' ? 'Share screen' : joinName}` : ''}{' '}
             <TooltipStar>
-              Allow camera and microphone when asked. Background blur does not work via the
-              link — enable it after joining, via the camera/video icon toolbar. Headphones
-              strongly recommended (echoes otherwise).
+              Allow camera and microphone when asked. For a blurred background, open the
+              gear/video settings after joining and choose &quot;Blurred background&quot; — the
+              link enables the effects picker. Headphones strongly recommended (echoes
+              otherwise).
             </TooltipStar>
           </h2>
           {joinName ? (

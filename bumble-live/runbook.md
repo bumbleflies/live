@@ -82,12 +82,14 @@ Scene collection `Bumbleflies Live` ships 10 scenes:
 9. `09 Break`: branded pause card
 10. `10 End`: branded outro card
 
-Background blur is available (client-side, no OBS filter needed) but does not reliably
-turn on via a `&backgroundblur` URL parameter, confirmed not working either bare or
-with an explicit value. Each person has to enable it themselves after joining: click
-the camera/video icon in VDO.Ninja's own toolbar at the bottom of the page and turn on
-Background Blur manually. Once set, it applies in every scene they appear in, not just
-their solo one, and it stays on for that room/push id.
+Background blur is client-side (no OBS filter needed). The generated guest links
+carry `&effects`, which adds VDO.Ninja's Digital Video Effects picker to the video
+settings; the flaky `&backgroundblur` shortcut is not used. Each person enables it
+themselves after joining: open the gear/video settings and choose "Blurred
+background" (effect 3), then set the amount. Do not choose the experimental
+"Blurred background 2" (effect 13) — most browsers do not support it. Once set, it
+applies in every scene they appear in, not just their solo one, and it stays on for
+that room/push id.
 
 Browser sources: `Nico`, `Sebi`, `Chris`, each 1920x1080, 30 fps, with `Shutdown source when not visible` on to save CPU. Overlays are local HTML files from `overlays/`, added as Browser Source with Local file checked.
 

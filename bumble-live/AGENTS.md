@@ -26,8 +26,10 @@ the single source of truth. Repo-wide commands and policies live in the
   `OBS_SCENE_FILE`) and backs it up with a timestamp first; it refuses to touch the file
   while OBS is running. If OBS was open, paste the printed OBS SOURCE URLs into each
   source's Properties by hand (Browser Source, 1920x1080).
-- **Background blur is manual.** `&backgroundblur` in the links is unreliable; each
-  person enables it from VDO.Ninja's own toolbar after joining.
+- **Background blur is manual.** The guest links carry `&effects` to surface VDO.Ninja's
+  Digital Video Effects picker, but each person still enables "Blurred background"
+  themselves after joining (gear/video settings). Do not use the experimental "Blurred
+  background 2" (effect 13) — most browsers do not support it.
 - **Overlays render offline.** Keep them local-file Browser Sources with no external
   fonts, and keep the `bumble:live` show title on the Starting, Break and Ending screens.
 - **Show-day process lives here**, not in chat: `runbook.md` (12 steps and emergency
