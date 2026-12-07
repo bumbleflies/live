@@ -9,8 +9,8 @@ Print this. Check boxes with a pen. Host only.
 * [ ] Director link open in your browser (you only)
 * [ ] Guest links sent privately to Nico, Sebi, Chris
 * [ ] All three faces visible in director room
-* [ ] Each person manually enabled Background Blur (camera icon in VDO.Ninja's own
-      toolbar, bottom of the page, not automatic from the link)
+* [ ] Each person set the background they want (VDO.Ninja gear/video settings →
+      "Blurred background"; manual, not automatic)
 
 ## OBS (T-20)
 

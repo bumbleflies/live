@@ -54,8 +54,11 @@ export function guestLink(room: string, password: string, name: string): string 
   // `&autostart` makes VDO.Ninja skip its "Join Room with Camera / Screenshare"
   // chooser and the START step, joining as soon as the camera is ready. The
   // screen-share slot must keep the chooser, or autostart would grab the camera.
-  const autostart = name === 'Screen' ? '' : '&autostart';
-  return `${VDO}/?room=${enc(room)}&password=${enc(password)}&push=${name}Cam&label=${name}${autostart}`;
+  // `&effects` surfaces the Digital Video Effects picker in the video settings,
+  // so each person can enable "Blurred background" manually after joining; it
+  // does not force an effect on its own.
+  const autostartAndEffects = name === 'Screen' ? '' : '&autostart&effects';
+  return `${VDO}/?room=${enc(room)}&password=${enc(password)}&push=${name}Cam&label=${name}${autostartAndEffects}`;
 }
 
 export function obsViewLink(room: string, password: string, push: string): string {
@@ -64,7 +67,7 @@ export function obsViewLink(room: string, password: string, push: string): strin
 
 export function buildLinks(room: string, password: string): Room {
   const sharedWarning =
-    "Do NOT use the director page's own INVITE A GUEST link — it assigns a random push id, not the fixed one OBS watches. Send this link to the guest manually. The &backgroundblur parameter does not work reliably, so the guest enables background blur manually after joining, via VDO.Ninja's own camera/video icon toolbar.";
+    "Do NOT use the director page's own INVITE A GUEST link — it assigns a random push id, not the fixed one OBS watches. Send this link to the guest manually. This link enables VDO.Ninja's Digital Video Effects picker: after joining, open the gear/video settings and choose \"Blurred background\" (effect 3) if you want to blur your background — it is not forced. Do NOT pick the experimental \"Blurred background 2\" (effect 13); most browsers do not support it.";
   return {
     room,
     password,

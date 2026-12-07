@@ -34,7 +34,7 @@ describe('buildLinks', () => {
 
   it('external guest watches the fixed GuestCam push id', () => {
     expect(room.externalGuest.link).toBe(
-      `https://vdo.ninja/?room=${encodedRoom}&password=${encodedPass}&push=GuestCam&label=Guest&autostart`,
+      `https://vdo.ninja/?room=${encodedRoom}&password=${encodedPass}&push=GuestCam&label=Guest&autostart&effects`,
     );
     expect(room.obsSources.find((o) => o.name === 'Guest')?.link).toBe(
       `https://vdo.ninja/?view=GuestCam&solo&room=${encodedRoom}&password=${encodedPass}`,
@@ -52,7 +52,7 @@ describe('buildLinks', () => {
       expect(
         room.guests.find((g) => g.name === name)?.link,
       ).toBe(
-        `https://vdo.ninja/?room=${encodedRoom}&password=${encodedPass}&push=${name}Cam&label=${name}&autostart`,
+        `https://vdo.ninja/?room=${encodedRoom}&password=${encodedPass}&push=${name}Cam&label=${name}&autostart&effects`,
       );
     }
   });
@@ -77,6 +77,13 @@ describe('buildLinks', () => {
     );
   });
 
+  it('enables the Digital Video Effects picker on camera links only', () => {
+    for (const guest of [...room.guests, room.externalGuest]) {
+      expect(guest.link).toContain('&effects');
+    }
+    expect(room.screenShare.guestLink).not.toContain('effects');
+  });
+
   it('does NOT resurrect &backgroundblur in any generated link', () => {
     const all = [
       room.director,
@@ -95,7 +102,8 @@ describe('buildLinks', () => {
     for (const guest of [...room.guests, room.externalGuest]) {
       expect(guest.warning).toMatch(/Do NOT use the director page's own INVITE A GUEST link/);
       expect(guest.warning).toMatch(/random push id, not the fixed one OBS watches/);
-      expect(guest.warning).toMatch(/background blur manually after joining/);
+      expect(guest.warning).toMatch(/Digital Video Effects picker/);
+      expect(guest.warning).toMatch(/Blurred background/);
     }
     expect(room.externalGuest.warning).toMatch(/external interview guest slot/);
     expect(room.screenShare.warning).toMatch(/opens a SECOND browser tab/);
