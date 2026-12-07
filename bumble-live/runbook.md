@@ -69,6 +69,8 @@ Recording: same encoder or x264 fallback, mkv or mp4
 
 On a box with NVIDIA, you can switch the encoder to NVENC (preset P5, 9000 Kbps). That still works for 1080p30.
 
+Keyframes must be at most 2 s apart (YouTube warns above 4 s). After starting, confirm the OBS log says `keyint: 60` (2 s at 30 fps), not `keyint: 250`. The value comes from `streamEncoder.json` (`keyint_sec`) in the profile; `x264opts=scenecut=0` keeps the GOP fixed. If the log still shows `keyint: 250`, the keyframe setting did not apply and YouTube will warn about keyframe frequency.
+
 Scene collection `Bumbleflies Live` ships 10 scenes:
 
 1. `01 Starting`: full screen branded overlay plus room tone

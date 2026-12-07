@@ -16,6 +16,7 @@ Print this. Check boxes with a pen. Host only.
 
 * [ ] Profile: `Bumbleflies YouTube`
 * [ ] Scene collection: `Bumbleflies Live`
+* [ ] OBS log shows `keyint: 60` (2 s), not `keyint: 250` (grep the latest log in `~/.config/obs-studio/logs/`)
 * [ ] Sources `Nico`, `Sebi`, `Chris` show live video (no placeholder URL left)
 * [ ] Scenes switch cleanly: 01 Starting, 02 All hosts, 03 Hosts plus Guest, 04 Hosts plus Screen, 05 Focus Nico, 06 Focus Sebi, 07 Focus Chris, 08 Focus Guest, 09 Break, 10 End
 * [ ] Overlays render: starting, break, ending, lower thirds, bug
