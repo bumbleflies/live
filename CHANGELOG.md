@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.41](https://github.com/bumbleflies/live/compare/live-v0.8.40...live-v0.8.41) (2026-12-07)
+
+
+### Bug Fixes
+
+* surface VDO.Ninja background-blur picker on guest links ([#102](https://github.com/bumbleflies/live/issues/102)) ([dcd3958](https://github.com/bumbleflies/live/commit/dcd3958d693bdda9817759c00925b0b0290604ab))
+
 ## [0.8.40](https://github.com/bumbleflies/live/compare/live-v0.8.39...live-v0.8.40) (2026-12-01)
 
 
