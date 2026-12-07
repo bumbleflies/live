@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.42](https://github.com/bumbleflies/live/compare/live-v0.8.41...live-v0.8.42) (2026-12-07)
+
+
+### Bug Fixes
+
+* **obs:** use real encoder keys so keyframes stay at 2 s ([#106](https://github.com/bumbleflies/live/issues/106)) ([33a1c12](https://github.com/bumbleflies/live/commit/33a1c12a125344b1bf178ed5c3ffbd6841906f7e))
+
 ## [0.8.41](https://github.com/bumbleflies/live/compare/live-v0.8.40...live-v0.8.41) (2026-12-07)
 
 
