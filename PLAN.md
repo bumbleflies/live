@@ -159,8 +159,8 @@ exact behavior and copy (don't redesign the warnings, they were hard-won this se
 - New `live.env.j2` ansible template (model on `queen.env.j2`) carrying
   `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` (reused values, pulled from the same vault
   entry queen uses)/`GOOGLE_CALLBACK_URL`/`JWT_SECRET` (new, generate with
-  e.g. `openssl rand -hex 32`, store in `container/ansible/plays/vars/secrets.yml`,
-  git-crypt protected like the rest of that file).
+  e.g. `openssl rand -hex 32`, store in the `servyy-container` Vaultwarden folder
+  `dr-secrets` and reference it from the Ansible template).
 - Deploy test-first to `servyy-test.lxd` (org convention, see the subdomain skill and
   queen's `finance_services`-gated rollout) before production; production needs the
   same explicit-approval step as every other bumbleflies service.
