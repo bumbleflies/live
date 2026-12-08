@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.45](https://github.com/bumbleflies/live/compare/live-v0.8.44...live-v0.8.45) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** update dependency concurrently to v10.1.0 ([#108](https://github.com/bumbleflies/live/issues/108)) ([a03c475](https://github.com/bumbleflies/live/commit/a03c4751c6ada174aed41d1115ff657a38f64a8f))
+
 ## [0.8.44](https://github.com/bumbleflies/live/compare/live-v0.8.43...live-v0.8.44) (2026-12-08)
 
 
