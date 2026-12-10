@@ -1,3 +1,5 @@
+import { randomInt } from 'node:crypto';
+
 export interface GuestLink {
   name: string;
   link: string;
@@ -29,7 +31,8 @@ function enc(value: string): string {
 function randomFrom(alphabet: string, len: number): string {
   let out = '';
   for (let i = 0; i < len; i++) {
-    out += alphabet[Math.floor(Math.random() * alphabet.length)];
+    // randomInt is CSPRNG-backed and unbiased (no modulo skew).
+    out += alphabet[randomInt(alphabet.length)];
   }
   return out;
 }
