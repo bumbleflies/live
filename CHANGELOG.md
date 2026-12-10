@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.47](https://github.com/bumbleflies/live/compare/live-v0.8.46...live-v0.8.47) (2026-12-10)
+
+
+### Bug Fixes
+
+* **security:** resolve open CodeQL/Dependabot alerts ([#115](https://github.com/bumbleflies/live/issues/115)) ([ca88b85](https://github.com/bumbleflies/live/commit/ca88b852fc27c0409c9ad66ca8522c5a1fcc41ba))
+
 ## [0.8.46](https://github.com/bumbleflies/live/compare/live-v0.8.45...live-v0.8.46) (2026-12-08)
 
 
