@@ -67,9 +67,15 @@ describe('scene-collection transform', () => {
   });
 
   it('routes guest audio through OBS for every VDO source', () => {
-    const vdoSources = data.sources.filter((s) =>
-      s.settings?.url?.startsWith('https://vdo.ninja') === true,
-    );
+    const vdoSources = data.sources.filter((s) => {
+      if (!s.settings?.url) {
+        return false;
+      }
+      // Parse instead of substring-matching: a prefix check would also accept
+      // e.g. https://vdo.ninja.example.com.
+      const url = new URL(s.settings.url);
+      return url.protocol === 'https:' && url.hostname === 'vdo.ninja';
+    });
     expect(vdoSources).toHaveLength(5);
     for (const source of vdoSources) {
       // "Control audio via OBS" off plays audio to the host's speakers instead
