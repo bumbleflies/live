@@ -24,11 +24,19 @@ const IFRAME_ALLOW =
   'camera; microphone; display-capture; autoplay; fullscreen; clipboard-write';
 
 async function api<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, init);
+  const headers = new Headers(init?.headers);
+  headers.set('x-csrf-token', csrfToken());
+  const res = await fetch(url, { ...init, headers });
   if (!res.ok) {
     throw new Error(`request failed: ${res.status}`);
   }
   return res.json() as Promise<T>;
+}
+
+/** Reads the double-submit cookie the server issues on the first response. */
+function csrfToken(): string {
+  const match = document.cookie.match(/(?:^|;\s*)csrf=([^;]*)/);
+  return match ? decodeURIComponent(match[1]) : '';
 }
 
 /**
@@ -235,7 +243,10 @@ function Generator({ user }: { user: User }) {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch('/api/scene-collection', { method: 'POST' });
+      const res = await fetch('/api/scene-collection', {
+        method: 'POST',
+        headers: { 'x-csrf-token': csrfToken() },
+      });
       if (!res.ok) {
         throw new Error(`${res.status}`);
       }
@@ -254,7 +265,10 @@ function Generator({ user }: { user: User }) {
   }, [room]);
 
   const logout = useCallback(async () => {
-    await fetch('/auth/logout', { method: 'POST' });
+    await fetch('/auth/logout', {
+      method: 'POST',
+      headers: { 'x-csrf-token': csrfToken() },
+    });
     window.location.reload();
   }, []);
 

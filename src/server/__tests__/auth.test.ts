@@ -12,6 +12,13 @@ import { getJwtSecret } from '../services/AuthService.js';
 
 const app = createApp();
 
+const CSRF_COOKIE = 'csrf=test-csrf-token';
+const CSRF_HEADER = { 'x-csrf-token': 'test-csrf-token' };
+
+function cookieWithCsrf(authCookie?: string): string {
+  return [authCookie, CSRF_COOKIE].filter(Boolean).join('; ');
+}
+
 function tokenFor(email: string): string {
   return jwt.sign({ email }, getJwtSecret(), { expiresIn: '1h' });
 }
@@ -60,15 +67,19 @@ describe('auth', () => {
 
   it('health is open, room generation is not', async () => {
     expect((await request(app).get('/health')).status).toBe(200);
-    expect((await request(app).post('/api/room')).status).toBe(401);
+    expect(
+      (await request(app).post('/api/room').set('Cookie', CSRF_COOKIE).set(CSRF_HEADER)).status,
+    ).toBe(401);
   });
 });
 
 describe('room + scene-collection endpoints', () => {
   const cookie = `live_token=${tokenFor('host@bumbleflies.de')}`;
+  const post = (path: string, authCookie = cookie) =>
+    request(app).post(path).set('Cookie', cookieWithCsrf(authCookie)).set(CSRF_HEADER);
 
   it('returns the current room resolved from the store', async () => {
-    const room = await request(app).post('/api/room').set('Cookie', cookie);
+    const room = await post('/api/room');
     expect(room.status).toBe(200);
     const body = room.body as {
       room: string;
@@ -83,42 +94,59 @@ describe('room + scene-collection endpoints', () => {
   });
 
   it('is idempotent — repeated calls never rotate the room', async () => {
-    const first = await request(app).post('/api/room').set('Cookie', cookie);
-    const second = await request(app).post('/api/room').set('Cookie', cookie);
+    const first = await post('/api/room');
+    const second = await post('/api/room');
     expect(second.body.room).toBe(first.body.room);
     expect(second.body.password).toBe(first.body.password);
   });
 
   it('rotate returns a new room and /api/room follows the rotation', async () => {
-    const before = await request(app).post('/api/room').set('Cookie', cookie);
-    const rotated = await request(app).post('/api/room/rotate').set('Cookie', cookie);
+    const before = await post('/api/room');
+    const rotated = await post('/api/room/rotate');
     expect(rotated.status).toBe(200);
     expect(rotated.body.room).toMatch(/^bumbleLive[0-9a-f]{4}$/);
     expect(rotated.body.rotated).toBe(true);
     expect(rotated.body.room).not.toBe(before.body.room);
 
-    const after = await request(app).post('/api/room').set('Cookie', cookie);
+    const after = await post('/api/room');
     expect(after.body.room).toBe(rotated.body.room);
     expect(after.body.password).toBe(rotated.body.password);
   });
 
   it('downloads a scene collection named after the current room', async () => {
-    const room = await request(app).post('/api/room').set('Cookie', cookie);
-    const download = await request(app).post('/api/scene-collection').set('Cookie', cookie);
+    const room = await post('/api/room');
+    const download = await post('/api/scene-collection');
     expect(download.status).toBe(200);
     expect(download.headers['content-type']).toContain('application/json');
     expect(download.headers['content-disposition']).toContain(
       `filename="Bumbleflies-Live-${(room.body as { room: string }).room}.json"`,
     );
-    const disk = await request(app)
-      .post('/api/scene-collection')
-      .set('Cookie', `live_token=${tokenFor('other-user@bumbleflies.de')}`);
+    const disk = await post('/api/scene-collection', `live_token=${tokenFor('other-user@bumbleflies.de')}`);
     expect(disk.status).toBe(200);
   });
 
   it('rejects the endpoints without auth', async () => {
-    expect((await request(app).post('/api/room')).status).toBe(401);
-    expect((await request(app).post('/api/room/rotate')).status).toBe(401);
-    expect((await request(app).post('/api/scene-collection')).status).toBe(401);
+    expect((await post('/api/room', '')).status).toBe(401);
+    expect((await post('/api/room/rotate', '')).status).toBe(401);
+    expect((await post('/api/scene-collection', '')).status).toBe(401);
+  });
+
+  it('rejects cookie-authenticated writes without a matching CSRF token', async () => {
+    const missing = await request(app).post('/api/room').set('Cookie', cookie);
+    expect(missing.status).toBe(403);
+    expect(missing.body).toEqual({ error: 'invalid csrf token' });
+
+    const mismatched = await request(app)
+      .post('/api/room')
+      .set('Cookie', cookieWithCsrf(cookie))
+      .set('x-csrf-token', 'not-the-cookie-token');
+    expect(mismatched.status).toBe(403);
+  });
+
+  it('accepts bearer auth without a CSRF token (non-ambient credentials)', async () => {
+    const res = await request(app)
+      .post('/api/room')
+      .set('Authorization', `Bearer ${tokenFor('host@bumbleflies.de')}`);
+    expect(res.status).toBe(200);
   });
 });

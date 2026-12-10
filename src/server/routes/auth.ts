@@ -2,6 +2,7 @@ import { Router, type Request, type Response, type NextFunction } from 'express'
 import passport from 'passport';
 import { Strategy as GoogleStrategy, type VerifyCallback } from 'passport-google-oauth20';
 import { parseBearerToken, signToken, verifyToken } from '../services/AuthService.js';
+import { authLimiter } from '../middleware/rateLimit.js';
 
 export const AUTH_COOKIE = 'live_token';
 
@@ -83,6 +84,7 @@ export function createAuthRouter() {
 
   router.get(
     '/google',
+    authLimiter,
     googleOAuthUnavailable,
     passport.authenticate('google', {
       session: false,
@@ -92,6 +94,7 @@ export function createAuthRouter() {
 
   router.get(
     '/google/callback',
+    authLimiter,
     googleOAuthUnavailable,
     // failureRedirect is browser-flow-only (HTML redirect, not a JSON API).
     passport.authenticate('google', { session: false, failureRedirect: '/' }),
@@ -108,7 +111,7 @@ export function createAuthRouter() {
     },
   );
 
-  router.post('/logout', (_req: Request, res: Response) => {
+  router.post('/logout', authLimiter, (_req: Request, res: Response) => {
     const cookieOptions = authCookieOptions();
     res.clearCookie(AUTH_COOKIE, {
       httpOnly: cookieOptions.httpOnly,
@@ -119,7 +122,7 @@ export function createAuthRouter() {
     res.json({ ok: true });
   });
 
-  router.get('/me', requireAuth, (_req: Request, res: Response) => {
+  router.get('/me', authLimiter, requireAuth, (_req: Request, res: Response) => {
     res.json({ user: res.locals.user });
   });
 
