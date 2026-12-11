@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.48](https://github.com/bumbleflies/live/compare/live-v0.8.47...live-v0.8.48) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @types/node to v26.6.12 ([#117](https://github.com/bumbleflies/live/issues/117)) ([2d6598a](https://github.com/bumbleflies/live/commit/2d6598a9d1919f766b7df59c37f8dd52cafb8609))
+
 ## [0.8.47](https://github.com/bumbleflies/live/compare/live-v0.8.46...live-v0.8.47) (2026-12-10)
 
 
