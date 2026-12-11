@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.49](https://github.com/bumbleflies/live/compare/live-v0.8.48...live-v0.8.49) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update dependency express-rate-limit to v8.7.6 ([#118](https://github.com/bumbleflies/live/issues/118)) ([4f6d8e5](https://github.com/bumbleflies/live/commit/4f6d8e59d1858cde845ae59daafbf50438162c88))
+
 ## [0.8.48](https://github.com/bumbleflies/live/compare/live-v0.8.47...live-v0.8.48) (2026-12-11)
 
 
