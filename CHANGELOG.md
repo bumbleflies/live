@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.51](https://github.com/bumbleflies/live/compare/live-v0.8.50...live-v0.8.51) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @types/react to v19.3.4 ([#123](https://github.com/bumbleflies/live/issues/123)) ([fe59fd9](https://github.com/bumbleflies/live/commit/fe59fd9fdf15de654c6e7b78c0899956bdb9bab8))
+
 ## [0.8.50](https://github.com/bumbleflies/live/compare/live-v0.8.49...live-v0.8.50) (2026-12-13)
 
 
