@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.55](https://github.com/bumbleflies/live/compare/live-v0.8.54...live-v0.8.55) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency typescript to v7.1.2 ([#131](https://github.com/bumbleflies/live/issues/131)) ([9bfd6b1](https://github.com/bumbleflies/live/commit/9bfd6b186238901703de234cb30be3b7ca51151a))
+
 ## [0.8.54](https://github.com/bumbleflies/live/compare/live-v0.8.53...live-v0.8.54) (2026-12-16)
 
 
