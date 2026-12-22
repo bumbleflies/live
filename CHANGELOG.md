@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.56](https://github.com/bumbleflies/live/compare/live-v0.8.55...live-v0.8.56) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency vite to v8.4.5 ([#133](https://github.com/bumbleflies/live/issues/133)) ([d93fb47](https://github.com/bumbleflies/live/commit/d93fb47c5b2265895558f233b8226919ac4a9545))
+
 ## [0.8.55](https://github.com/bumbleflies/live/compare/live-v0.8.54...live-v0.8.55) (2026-12-18)
 
 
