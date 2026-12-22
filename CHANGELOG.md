@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.57](https://github.com/bumbleflies/live/compare/live-v0.8.56...live-v0.8.57) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency oxlint to v1.99.0 ([#135](https://github.com/bumbleflies/live/issues/135)) ([1e0ddce](https://github.com/bumbleflies/live/commit/1e0ddce3751603eb127a71d2cbac435dbc7d2725))
+
 ## [0.8.56](https://github.com/bumbleflies/live/compare/live-v0.8.55...live-v0.8.56) (2026-12-22)
 
 
