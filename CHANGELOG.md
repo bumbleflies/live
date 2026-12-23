@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.58](https://github.com/bumbleflies/live/compare/live-v0.8.57...live-v0.8.58) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @vitejs/plugin-react to v6.4.0 ([#136](https://github.com/bumbleflies/live/issues/136)) ([2d8d909](https://github.com/bumbleflies/live/commit/2d8d9092834487f1f79310ff42270b7c6cbe8645))
+
 ## [0.8.57](https://github.com/bumbleflies/live/compare/live-v0.8.56...live-v0.8.57) (2026-12-22)
 
 
