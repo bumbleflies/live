@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.61](https://github.com/bumbleflies/live/compare/live-v0.8.60...live-v0.8.61) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tsx to v4.23.18 ([#143](https://github.com/bumbleflies/live/issues/143)) ([0f1cfb3](https://github.com/bumbleflies/live/commit/0f1cfb3863fc685d6658d8f0d50d6df7e2d1cfae))
+
 ## [0.8.60](https://github.com/bumbleflies/live/compare/live-v0.8.59...live-v0.8.60) (2026-12-29)
 
 
